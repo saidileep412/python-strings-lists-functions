@@ -35,3 +35,32 @@ A terminal-based Python application to manage employee names.
 - employee_manager.py – Main application.
 - README.md – Project description and instructions.
 - TESTING.md – Testing scenarios and results.
+
+
+
+## Python Dictionaries Assignment
+
+### Dictionary Practice
+- Create and access dictionaries.
+- Add and update key-value pairs.
+- Remove dictionary items.
+- Display dictionary keys and values.
+- Check whether a key exists.
+
+### Employee Management System Using Dictionaries
+- Add employee records.
+- View all employees.
+- Search employees using Employee ID.
+- Remove employee records.
+- Display total employee count.
+- Prevent duplicate Employee IDs.
+- Validate empty employee names.
+
+### How to Run
+
+Run these commands in the terminal:
+
+```bash
+python dictionary_practice.py
+python employee_manager.py
+```
