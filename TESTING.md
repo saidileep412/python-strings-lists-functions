@@ -99,3 +99,33 @@ invalid JSON data.
 
 All Day 5 manual tests were completed successfully.
 The Employee Management System works as expected.
+
+
+## SQLite Practice
+
+The SQLite practice program was tested successfully.
+
+### Terminal Output
+
+```text
+Employee Records:
+('101', 'nani', 'it', 20000.0)
+('102', 'ravi', 'hr', 30000.0)
+('103', 'mani', 'cam', 40000.0)
+
+Error: Employee ID already exists.
+```
+
+### Test Results
+
+| Test Scenario | Result |
+|---|---|
+| Database connection | Passed |
+| Employee table creation | Passed |
+| Insert three employees using placeholders | Passed |
+| Display all employee records | Passed |
+| Duplicate ID exception handling | Passed |
+
+### Conclusion
+
+All SQLite practice test cases passed successfully.
