@@ -58,3 +58,7 @@ The unit tests check the employee validation functions and application logic.
 - Unittest
 - Visual Studio Code
 - GitHub
+
+## SQLite Employee Management System
+
+Run the SQLite version using `python employee_manager_sqlite.py`.
