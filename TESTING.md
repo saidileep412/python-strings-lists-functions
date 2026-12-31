@@ -337,11 +337,11 @@ Testing tool: FastAPI Swagger UI (/docs)
 | POST duplicate ID 207 | 409 | 409 | Employee ID already exists | Pass |
 | POST negative salary -100 | 400 | 400 | Salary cannot be negative | Pass |
 | POST empty name | 400 | 400 | This field cannot be empty | Pass |
-| POST salary abc | 422 | 422 | Input should be a valid number | Pass |
+| POST salary abc | 422 | 422 | Input should be a valid number | Pass |pip install httpx
 | GET employee 207 | 200 | 200 | Correct employee details | Pass |
 | GET nonexistent ID 888 | 404 | 404 | Employee not found | Pass |
 | PUT employee 207 | 200 | 200 | Employee updated successfully | Pass |
-| GET updated employee 207 | 200 | 200 | Updated employee details verified by trainer | Pass |
+| GET updated employee 208 (retest) | 200 | 200 | Department was IT and salary was 45000 | Pass |
 | DELETE employee 207 | 200 | 200 | Successful deletion confirmed in terminal | Pass |
 | GET deleted employee 207 | 404 | 404 | Employee not found | Pass |
 | DELETE nonexistent ID 888 | 404 | 404 | Employee not found | Pass |
@@ -379,3 +379,49 @@ OK
 ```
 
 Result: All 17 unit tests passed successfully.
+
+## Day 13 API Automated Tests
+```bash
+python -m unittest -v
+```
+```text
+test_add_employee (test_api.TestEmployeeAPI) ... ok
+test_delete_employee (test_api.TestEmployeeAPI) ... ok
+test_duplicate_employee (test_api.TestEmployeeAPI) ... ok
+test_empty_name (test_api.TestEmployeeAPI) ... ok
+test_get_all_employees (test_api.TestEmployeeAPI) ... ok
+test_get_employee (test_api.TestEmployeeAPI) ... ok
+test_get_missing_employee (test_api.TestEmployeeAPI) ... ok
+test_hello (test_api.TestEmployeeAPI) ... ok
+test_negative_salary (test_api.TestEmployeeAPI) ... ok
+test_update_employee (test_api.TestEmployeeAPI) ... ok
+test_attributes (test_employee.TestEmployee) ... ok
+test_independent_objects (test_employee.TestEmployee) ... ok
+test_to_tuple (test_employee.TestEmployee) ... ok
+test_id_exists_false (test_employee_manager.TestEmployeeValidation) ... ok
+test_id_exists_true (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_required_empty (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_required_valid (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_salary_invalid (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_salary_negative (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_salary_valid (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_salary_zero (test_employee_manager.TestEmployeeValidation) ... ok
+test_add_and_find (test_employee_repository.TestEmployeeRepository) ... ok
+test_duplicate_id (test_employee_repository.TestEmployeeRepository) ... ok
+test_get_all (test_employee_repository.TestEmployeeRepository) ... ok
+test_remove_and_count (test_employee_repository.TestEmployeeRepository) ... ok
+test_remove_nonexistent (test_employee_repository.TestEmployeeRepository) ... ok
+test_update_employee (test_employee_repository.TestEmployeeRepository) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.337s
+
+OK
+```
+### Database Safety Verification
+
+- All 27 tests passed successfully.
+- Original employees.db SHA256 hash matched before and after testing.
+- Test-Path test_employees.db returned False.
+- The temporary test database was successfully deleted.
+- A StarletteDeprecationWarning appeared, but all tests passed.

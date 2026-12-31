@@ -3,6 +3,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from employee_repository import EmployeeRepository
 from employee_manager import validate_required,validate_salary
+DB_NAME = "employees.db"
 
 class EmployeeCreate(BaseModel):
     id: str
@@ -19,7 +20,7 @@ def hello():
 
 @app.get("/employees")
 def get_employees():
-    repo = EmployeeRepository()
+    repo = EmployeeRepository(DB_NAME)
 
     try:
         employees = repo.get_all()
@@ -41,7 +42,7 @@ def get_employees():
 
 @app.post("/employees", status_code=201)
 def add_employee(employee: EmployeeCreate):
-    repo =EmployeeRepository()
+    repo =EmployeeRepository(DB_NAME)
     try:
         emp_id = validate_required(employee.id)
         name = validate_required(employee.name)
@@ -71,7 +72,7 @@ def add_employee(employee: EmployeeCreate):
 @app.get("/employees/{emp_id}")
 def get_employee(emp_id: str):
 
-    repo = EmployeeRepository()
+    repo = EmployeeRepository(DB_NAME)
 
     try:
         employee = repo.find(emp_id)
@@ -94,7 +95,7 @@ def get_employee(emp_id: str):
 
 @app.put("/employees/{emp_id}")
 def update_employee(emp_id:str, employee: EmployeeUpdate):
-    repo = EmployeeRepository()
+    repo = EmployeeRepository(DB_NAME)
 
     try:
         existing_employee = repo.find(emp_id)
@@ -121,7 +122,7 @@ def update_employee(emp_id:str, employee: EmployeeUpdate):
 @app.delete("/employees/{emp_id}")
 def delete_employee(emp_id: str):
 
-    repo = EmployeeRepository()
+    repo = EmployeeRepository(DB_NAME)
 
     try:
         employee = repo.find(emp_id)
