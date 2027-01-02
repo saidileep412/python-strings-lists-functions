@@ -337,7 +337,7 @@ Testing tool: FastAPI Swagger UI (/docs)
 | POST duplicate ID 207 | 409 | 409 | Employee ID already exists | Pass |
 | POST negative salary -100 | 400 | 400 | Salary cannot be negative | Pass |
 | POST empty name | 400 | 400 | This field cannot be empty | Pass |
-| POST salary abc | 422 | 422 | Input should be a valid number | Pass |pip install httpx
+| POST salary abc | 422 | 422 | Input should be a valid number | Pass |
 | GET employee 207 | 200 | 200 | Correct employee details | Pass |
 | GET nonexistent ID 888 | 404 | 404 | Employee not found | Pass |
 | PUT employee 207 | 200 | 200 | Employee updated successfully | Pass |
@@ -381,40 +381,41 @@ OK
 Result: All 17 unit tests passed successfully.
 
 ## Day 13 API Automated Tests
+Installation command: `pip install httpx`
 ```bash
 python -m unittest -v
 ```
 ```text
-test_add_employee (test_api.TestEmployeeAPI) ... ok
-test_delete_employee (test_api.TestEmployeeAPI) ... ok
-test_duplicate_employee (test_api.TestEmployeeAPI) ... ok
-test_empty_name (test_api.TestEmployeeAPI) ... ok
-test_get_all_employees (test_api.TestEmployeeAPI) ... ok
-test_get_employee (test_api.TestEmployeeAPI) ... ok
-test_get_missing_employee (test_api.TestEmployeeAPI) ... ok
-test_hello (test_api.TestEmployeeAPI) ... ok
-test_negative_salary (test_api.TestEmployeeAPI) ... ok
-test_update_employee (test_api.TestEmployeeAPI) ... ok
-test_attributes (test_employee.TestEmployee) ... ok
-test_independent_objects (test_employee.TestEmployee) ... ok
-test_to_tuple (test_employee.TestEmployee) ... ok
-test_id_exists_false (test_employee_manager.TestEmployeeValidation) ... ok
-test_id_exists_true (test_employee_manager.TestEmployeeValidation) ... ok
-test_validate_required_empty (test_employee_manager.TestEmployeeValidation) ... ok
-test_validate_required_valid (test_employee_manager.TestEmployeeValidation) ... ok
-test_validate_salary_invalid (test_employee_manager.TestEmployeeValidation) ... ok
-test_validate_salary_negative (test_employee_manager.TestEmployeeValidation) ... ok
-test_validate_salary_valid (test_employee_manager.TestEmployeeValidation) ... ok
-test_validate_salary_zero (test_employee_manager.TestEmployeeValidation) ... ok
-test_add_and_find (test_employee_repository.TestEmployeeRepository) ... ok
-test_duplicate_id (test_employee_repository.TestEmployeeRepository) ... ok
-test_get_all (test_employee_repository.TestEmployeeRepository) ... ok
-test_remove_and_count (test_employee_repository.TestEmployeeRepository) ... ok
-test_remove_nonexistent (test_employee_repository.TestEmployeeRepository) ... ok
-test_update_employee (test_employee_repository.TestEmployeeRepository) ... ok
+test_add_employee (test_api.TestEmployeeAPI.test_add_employee) ... ok
+test_delete_employee (test_api.TestEmployeeAPI.test_delete_employee) ... ok
+test_duplicate_employee (test_api.TestEmployeeAPI.test_duplicate_employee) ... ok
+test_empty_name (test_api.TestEmployeeAPI.test_empty_name) ... ok
+test_get_all_employees (test_api.TestEmployeeAPI.test_get_all_employees) ... ok
+test_get_employee (test_api.TestEmployeeAPI.test_get_employee) ... ok
+test_get_missing_employee (test_api.TestEmployeeAPI.test_get_missing_employee) ... ok
+test_hello (test_api.TestEmployeeAPI.test_hello) ... ok
+test_negative_salary (test_api.TestEmployeeAPI.test_negative_salary) ... ok
+test_update_employee (test_api.TestEmployeeAPI.test_update_employee) ... ok
+test_attributes (test_employee.TestEmployee.test_attributes) ... ok
+test_independent_objects (test_employee.TestEmployee.test_independent_objects) ... ok
+test_to_tuple (test_employee.TestEmployee.test_to_tuple) ... ok
+test_id_exists_false (test_employee_manager.TestEmployeeValidation.test_id_exists_false) ... ok
+test_id_exists_true (test_employee_manager.TestEmployeeValidation.test_id_exists_true) ... ok
+test_validate_required_empty (test_employee_manager.TestEmployeeValidation.test_validate_required_empty) ... ok
+test_validate_required_valid (test_employee_manager.TestEmployeeValidation.test_validate_required_valid) ... ok
+test_validate_salary_invalid (test_employee_manager.TestEmployeeValidation.test_validate_salary_invalid) ... ok
+test_validate_salary_negative (test_employee_manager.TestEmployeeValidation.test_validate_salary_negative) ... ok
+test_validate_salary_valid (test_employee_manager.TestEmployeeValidation.test_validate_salary_valid) ... ok
+test_validate_salary_zero (test_employee_manager.TestEmployeeValidation.test_validate_salary_zero) ... ok
+test_add_and_find (test_employee_repository.TestEmployeeRepository.test_add_and_find) ... ok
+test_duplicate_id (test_employee_repository.TestEmployeeRepository.test_duplicate_id) ... ok
+test_get_all (test_employee_repository.TestEmployeeRepository.test_get_all) ... ok
+test_remove_and_count (test_employee_repository.TestEmployeeRepository.test_remove_and_count) ... ok
+test_remove_nonexistent (test_employee_repository.TestEmployeeRepository.test_remove_nonexistent) ... ok
+test_update_employee (test_employee_repository.TestEmployeeRepository.test_update_employee) ... ok
 
 ----------------------------------------------------------------------
-Ran 27 tests in 0.337s
+Ran 27 tests in 0.811s
 
 OK
 ```
@@ -425,3 +426,103 @@ OK
 - Test-Path test_employees.db returned False.
 - The temporary test database was successfully deleted.
 - A StarletteDeprecationWarning appeared, but all tests passed.
+
+## Day 14 Employee Agent Tools Testing
+
+### Test Command
+
+```bash
+python -m unittest -v
+```
+
+### Test Output
+
+```text
+test_add_employee (test_api.TestEmployeeAPI.test_add_employee) ... ok
+test_delete_employee (test_api.TestEmployeeAPI.test_delete_employee) ... ok
+test_duplicate_employee (test_api.TestEmployeeAPI.test_duplicate_employee) ... ok
+test_empty_name (test_api.TestEmployeeAPI.test_empty_name) ... ok
+test_get_all_employees (test_api.TestEmployeeAPI.test_get_all_employees) ... ok
+test_get_employee (test_api.TestEmployeeAPI.test_get_employee) ... ok
+test_get_missing_employee (test_api.TestEmployeeAPI.test_get_missing_employee) ... ok
+test_hello (test_api.TestEmployeeAPI.test_hello) ... ok
+test_negative_salary (test_api.TestEmployeeAPI.test_negative_salary) ... ok
+test_update_employee (test_api.TestEmployeeAPI.test_update_employee) ... ok
+test_attributes (test_employee.TestEmployee.test_attributes) ... ok
+test_independent_objects (test_employee.TestEmployee.test_independent_objects) ... ok
+test_to_tuple (test_employee.TestEmployee.test_to_tuple) ... ok
+test_id_exists_false (test_employee_manager.TestEmployeeValidation.test_id_exists_false) ... ok
+test_id_exists_true (test_employee_manager.TestEmployeeValidation.test_id_exists_true) ... ok
+test_validate_required_empty (test_employee_manager.TestEmployeeValidation.test_validate_required_empty) ... ok
+test_validate_required_valid (test_employee_manager.TestEmployeeValidation.test_validate_required_valid) ... ok
+test_validate_salary_invalid (test_employee_manager.TestEmployeeValidation.test_validate_salary_invalid) ... ok
+test_validate_salary_negative (test_employee_manager.TestEmployeeValidation.test_validate_salary_negative) ... ok
+test_validate_salary_valid (test_employee_manager.TestEmployeeValidation.test_validate_salary_valid) ... ok
+test_validate_salary_zero (test_employee_manager.TestEmployeeValidation.test_validate_salary_zero) ... ok
+test_add_and_find (test_employee_repository.TestEmployeeRepository.test_add_and_find) ... ok
+test_duplicate_id (test_employee_repository.TestEmployeeRepository.test_duplicate_id) ... ok
+test_get_all (test_employee_repository.TestEmployeeRepository.test_get_all) ... ok
+test_remove_and_count (test_employee_repository.TestEmployeeRepository.test_remove_and_count) ... ok
+test_remove_nonexistent (test_employee_repository.TestEmployeeRepository.test_remove_nonexistent) ... ok
+test_update_employee (test_employee_repository.TestEmployeeRepository.test_update_employee) ... ok
+test_count_employees (test_employee_tools.TestEmployeeTools.test_count_employees) ... ok
+test_filter_department (test_employee_tools.TestEmployeeTools.test_filter_department) ... ok
+test_get_employee (test_employee_tools.TestEmployeeTools.test_get_employee) ... ok
+test_get_missing_employee (test_employee_tools.TestEmployeeTools.test_get_missing_employee) ... ok
+test_list_employees (test_employee_tools.TestEmployeeTools.test_list_employees) ... ok
+test_salary_summary_department (test_employee_tools.TestEmployeeTools.test_salary_summary_department) ... ok
+test_salary_summary_empty (test_employee_tools.TestEmployeeTools.test_salary_summary_empty) ... ok
+test_tools_schema (test_employee_tools.TestEmployeeTools.test_tools_schema) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 0.755s
+
+OK
+```
+
+### Employee Tools Test Results
+
+| Test Case | Expected Result | Status |
+|---|---|---|
+| List employees | Return all 3 employees | Pass |
+| Filter department | Return 2 IT employees using lowercase input | Pass |
+| Get employee | Return correct employee details | Pass |
+| Get missing employee | Return Employee not found error | Pass |
+| Count employees | Return count of 3 | Pass |
+| Salary summary | Count: 2, Total: 80000, Average: 40000 | Pass |
+| Empty salary summary | Count, total and average are zero | Pass |
+| Tools schema | All 4 tools contain required schema fields | Pass |
+
+### Test Summary
+
+- Total tests: 35
+- Passed: 35
+- Failed: 0
+- Errors: 0
+- New employee tool tests: 8
+- Existing tests: 27
+- Execution time: 0.755 seconds
+
+### Error Fixed
+
+Initially, five employee tool tests failed because the code used
+emp.id instead of emp.emp_id.
+
+The attribute name was corrected in employee_tools.py.
+After the correction, all eight employee tool tests passed.
+
+### Database Safety
+
+- Employee tool tests use a temporary test database.
+- The original database configuration is restored after each test.
+- Temporary directory cleanup is handled in tearDown.
+- All four employee tools are read-only.
+
+### Known Warning
+
+A StarletteDeprecationWarning appeared regarding httpx.
+This warning did not cause any test failures.
+
+### Final Result
+
+All 35 automated tests passed successfully.

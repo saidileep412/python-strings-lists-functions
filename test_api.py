@@ -37,17 +37,6 @@ class TestEmployeeAPI(unittest.TestCase):
         self.assertEqual(response.status_code, 201)
 
     def test_duplicate_employee(self):
-        employee =  {
-                    "id" : "101",
-                    "name" : "ravi",
-                    "department" : "it",
-                    "salary" : 25000
-
-                }
-        response1 = self.client.post("/employees", json=employee)
-        self.assertEqual(response1.status_code, 201)
-
-    def test_duplicate_employee(self):
         employee = {
             "id": "101",
             "name": "ravi",
